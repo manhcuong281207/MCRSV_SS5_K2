@@ -1,0 +1,39 @@
+spring:
+    main:
+        web-application-type: reactive
+    application:
+        name: gateway
+    cloud:
+        gateway:
+            server:
+                webflux:
+                    discovery:
+                        locator:
+                            enabled: true
+                            lower-case-service-id: true
+
+#        webmvc:
+#          routes:
+#            - id: service-category
+#              uri: lb://service-category
+#              predicates:
+#                - Path=/api/v1/categories/**
+#              filters:
+#                - AddRequestHeader=X-Request-Pass, Pass
+#                - AddResponseHeader=X-Response-Pass, Pass
+
+server:
+    port: 8080
+
+eureka:
+    client:
+        register-with-eureka: true
+        fetch-registry: true
+        service-url:
+            defaultZone: http://localhost:8761/eureka/
+
+
+# yêu cầu:
+# 1. cấu hình lại service api gateway sử dụng dynamic routing
+# 2. viết 1 service product CRUD vào giao tiếp với category liên kết động (coupling)
+# 3. giao tiếp với nhau service-product với service-category sử dụng resttemplate (optional: openfeign - về nhà tìm hiểu thêm về openfeign)
